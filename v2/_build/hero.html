@@ -1,0 +1,76 @@
+    <!-- ============ 1 · Hero: o filme do app ocupa a tela; o título vem logo abaixo ============ -->
+    <section class="sec sec--green hero" id="inicio">
+
+      <!-- O filme. Sem JavaScript, com economia de dados, com movimento reduzido ou se o arquivo
+           não carregar, fica só o pôster (o quadro de abertura, sem valores): a hero já está pronta nesse estado. -->
+      <figure class="film" data-film>
+        <div class="film__frame">
+          <picture>
+            <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero-poster-v-540.webp 540w, assets/hero-poster-v.webp 1080w" sizes="100vw" width="1080" height="1920">
+            <img class="film__poster" src="assets/hero-poster.webp" srcset="assets/hero-poster-960.webp 960w, assets/hero-poster.webp 1920w, assets/hero-poster-2560.webp 2560w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+          </picture>
+          <video class="film__video" muted loop playsinline preload="none" tabindex="-1"
+            aria-label="Simulação com valores ilustrativos e personagem fictícia. Retorno projetado e prazo estimado podem não se confirmar. A julIA está em pré-lançamento. Investir em precatórios envolve riscos."
+            aria-describedby="film-desc"
+            data-src="assets/hero-film-1080.mp4"
+            data-src-av1="assets/hero-film-av1-1080.mp4"
+            data-src-av1-hd="assets/hero-film-av1-1440.mp4"
+            data-src-v="assets/hero-film-v-1080.mp4"
+            data-src-v-av1="assets/hero-film-v-av1.mp4" hidden></video>
+          <button class="btn btn--primary film__play" type="button" data-film-play hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Reproduzir o filme
+          </button>
+        </div>
+        <!-- TRANSCRIÇÃO DO FILME -->
+        <p class="visually-hidden" id="film-desc">O filme mostra, em 32 segundos e sem som, uma investidora fictícia usando o app da julIA: ela explora os precatórios por estado, escolhe um precatório federal da União, vê as 10 verificações jurídicas, define um aporte de R$ 1.000, assina o contrato de cessão, acompanha a posição na fila de pagamento pelo painel e, num cenário simulado, recebe na conta julIA o valor proporcional à sua fração quando a União paga. Todos os valores são ilustrativos.</p>
+      </figure>
+
+      <div class="hero__body">
+        <div class="rings" aria-hidden="true"><i></i><i></i></div>
+
+        <div class="container hero__in">
+          <div class="hero__head" data-scene-h1>
+            <div class="hero__title">
+              <p class="hero__status"><span class="hero__dot" aria-hidden="true"></span><span>Em pré-lançamento. A julIA é a sua assistente virtual de investimentos em precatórios.</span></p>
+              <p class="eyebrow hero__eyebrow">Precatórios para a sua carteira</p>
+              <h1 class="hero__h1">Sua carteira pode ir <em>além</em> da renda fixa.</h1>
+            </div>
+            <div class="hero__side">
+              <p class="hero__lead">Com a jul<span class="ia">IA</span>, você investe em uma parte de precatórios: dívidas que o poder público já foi condenado a pagar pela Justiça. Cada crédito chega com a análise jurídica, os documentos e os riscos explicados, e a decisão é sua.</p>
+              <div class="hero__ctas">
+                <button class="btn btn--primary btn--lg" type="button" data-chat-open>Conversar com a julIA</button>
+                <a class="btn btn--ghost btn--lg" href="#aviso">Quero receber o aviso</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- A julIA: as falas se abrem por recorte, em sequência -->
+          <div class="dock" data-scene>
+            <span class="dock__avatar"><img src="assets/julia-avatar.webp" alt="" width="64" height="64"><i aria-hidden="true"></i></span>
+            <div class="dock__talk">
+              <p class="dock__msg say" style="--d: .35s">Oi, eu sou a <strong>jul<span class="ia">IA</span></strong>, sua assistente virtual.</p>
+              <p class="dock__msg say" style="--d: 1.15s">Quer ver se precatório faz sentido para a sua carteira?</p>
+              <button class="btn btn--primary btn--sm dock__go say" style="--d: 1.9s" type="button" data-chat-start>Quero ver</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Segundo tempo da hero: os dois fatos -->
+        <div class="container">
+          <div class="facts">
+            <div class="facts__from">
+              <p class="facts__title"><span class="facts__pre">A partir de</span> <span class="num facts__num">R$ 1 mil</span></p>
+              <p class="facts__txt">em frações de precatórios que já passaram pela análise jurídica da julIA.</p>
+            </div>
+            <div class="facts__voice" data-scene>
+              <p class="facts__say say">Eu explico. Você <em>decide</em>.</p>
+              <div class="facts__by">
+                <img class="facts__avatar" src="assets/julia-avatar.webp" alt="" width="72" height="72" loading="lazy">
+                <p class="facts__txt">Quem deve, em que ponto da fila o crédito está e quais são os riscos, em um só lugar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,316 @@
+/* =========================================================
+   Fechamento · Dúvidas (papel) + Receba o aviso (verde)
+   ========================================================= */
+
+/* ---------- Dúvidas ---------- */
+.duvidas { padding: clamp(80px, 8.4vw, 124px) 0; }
+.duvidas__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(48px, 7vw, 112px);
+  align-items: start;
+}
+.duvidas__title { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.02; max-width: 9.5em; }
+
+/* A fala da julIA: balão do app com a ponta voltada para o avatar */
+.ask { position: relative; max-width: 420px; margin-top: clamp(36px, 3.6vw, 52px); padding: 50px 0 0 46px; }
+.ask__avatar {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--paper-2); border: 5px solid var(--paper);
+  object-fit: cover;
+}
+.sec--paper .ask__bubble { box-shadow: 0 36px 64px -40px rgba(11, 35, 29, .6); }
+.ask__bubble {
+  display: grid; justify-items: start; gap: 22px;
+  padding: 40px 28px 28px;
+  border-radius: 6px var(--r-app) var(--r-app) var(--r-app);
+}
+.ask__bubble p {
+  font-size: clamp(19px, 1.5vw, 21px); font-weight: 500;
+  line-height: 1.3; letter-spacing: -.014em; color: var(--txt);
+  text-wrap: pretty;
+}
+.ask__bubble .btn { min-height: 46px; }
+/* mesma abertura por recorte das falas (.say), nascendo do canto do avatar */
+.ask__bubble.say { animation-name: ask-open; transform-origin: 0 0; }
+@keyframes ask-open {
+  0% { clip-path: inset(0 calc(100% - 40px) calc(100% - 40px) 0 round 6px 20px 20px 20px); scale: .3; }
+  35% { clip-path: inset(0 calc(100% - 40px) calc(100% - 40px) 0 round 6px 20px 20px 20px); scale: 1; }
+  100% { clip-path: inset(-140px round 0); scale: 1; }
+}
+
+/* ---- Temas (abas) ---- */
+.faq__tabs {
+  display: flex; flex-wrap: wrap; gap: 0 clamp(22px, 2.6vw, 40px);
+  margin-bottom: 6px;
+}
+.faq__tabs [role="tab"] {
+  position: relative;
+  display: inline-flex; align-items: flex-start; gap: 5px;
+  min-height: 48px; padding: 8px 0 14px;
+  background: none; border: 0;
+  font-size: clamp(17px, 1.3vw, 19px); font-weight: 600; letter-spacing: -.012em; line-height: 1.2;
+  color: var(--ink-3);
+  transition: color .2s;
+}
+.faq__tabs [role="tab"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 4px;
+  background: var(--ink); scale: 0 1; transform-origin: 0 50%;
+  transition: scale .45s var(--ease);
+}
+.faq__tabs [role="tab"]:hover { color: var(--ink); }
+.faq__tabs [role="tab"][aria-selected="true"] { color: var(--ink); }
+.faq__tabs [role="tab"][aria-selected="true"]::after { scale: 1 1; }
+.faq__tabs [role="tab"]:focus-visible { outline-offset: 2px; }
+.faq__n { font-size: 12px; font-weight: 600; line-height: 1; color: var(--emerald); font-variant-numeric: tabular-nums; translate: 0 1px; }
+
+/* Sem abas (sem JavaScript): cada tema com o seu título */
+.faq__group + .faq__group { margin-top: 48px; }
+.faq__h { margin-bottom: 14px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--emerald); }
+.faq.is-tabbed .faq__h { display: none; }
+.faq.is-tabbed .faq__group + .faq__group { margin-top: 0; }
+.faq__group:focus { outline: none; }
+/* tema escondido, mas encontrável pela busca do navegador */
+.faq__group[hidden="until-found"] { display: block !important; content-visibility: hidden; }
+
+/* ---- Perguntas: filete forte no alto, filetes finos entre elas, "+" que vira "×" ---- */
+.faq details:first-of-type { border-top: 2px solid var(--ink); }
+.faq details + details { border-top: 1px solid rgba(11, 35, 29, .16); }
+.faq__group { border-bottom: 1px solid rgba(11, 35, 29, .16); }
+.faq summary {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 28px;
+  padding: 21px 0;
+  font-size: clamp(18px, 1.35vw, 20px); font-weight: 500;
+  line-height: 1.32; letter-spacing: -.012em;
+  cursor: pointer; list-style: none;
+  transition: color .2s;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none;
+  width: 16px; height: 16px; margin: 5px 2px 0 0;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: rotate .4s var(--ease);
+}
+.faq details[open] > summary::after { rotate: 45deg; }
+.faq summary:hover { color: var(--emerald); }
+.faq summary:focus-visible { outline-offset: -2px; border-radius: 8px; }
+.faq__a {
+  display: grid; gap: 12px;
+  max-width: 62ch; padding: 0 44px 30px 0;
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-2);
+}
+.faq__a strong, .faq__a b { color: var(--ink); font-weight: 600; }
+.faq__a .num { color: var(--ink); font-weight: 600; }
+.faq__a .link { font-weight: 500; }
+.faq__def { font-size: 18px; line-height: 1.45; }
+.faq__note { display: flex; }
+
+/* Etapas: uma linha do tempo vertical; a etapa 04 é onde você entra */
+.qa-steps { position: relative; display: grid; gap: 14px; margin: 4px 0 2px; }
+.qa-steps::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: var(--paper-3); }
+.qa-steps li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+.qa-steps .num {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(11, 35, 29, .28);
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.qa-steps p { padding-top: 4px; line-height: 1.5; }
+.qa-steps b { display: block; margin-bottom: 1px; font-size: 16.5px; }
+.qa-steps .is-you .num { background: var(--ink); color: var(--mint); box-shadow: none; }
+.qa-steps .is-you strong { color: var(--emerald); }
+.qa-steps .is-end .num { background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+
+/* Glossário: termo e definição lado a lado */
+.qa-gloss { display: grid; gap: 12px; }
+.qa-gloss > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; }
+.qa-gloss dt { font-weight: 600; color: var(--ink); }
+
+/* A ficha é o cartão de oportunidade do app, em miniatura */
+.qa-ficha {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px;
+  max-width: 600px; margin: 2px 0 4px; padding: 18px 22px 20px 18px;
+  border-radius: var(--r-md);
+}
+.sec--paper .qa-ficha { box-shadow: 0 28px 50px -34px rgba(11, 35, 29, .55); }
+.qa-ficha__cover { width: 112px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: var(--card); }
+.qa-ficha__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.qa-ficha__t { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--txt); }
+.qa-ficha .seal { height: 26px; font-size: 11px; }
+.qa-ficha__rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; }
+.qa-ficha__rows > div { display: grid; align-content: start; gap: 1px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.qa-ficha__rows .is-wide { grid-column: 1 / -1; }
+.qa-ficha dt { font-size: 12.5px; line-height: 1.4; color: var(--txt-2); }
+.qa-ficha dd { font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--txt); }
+.qa-ficha dd small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--txt-2); }
+.qa-ficha .is-ok dd { display: flex; align-items: center; gap: 6px; color: var(--mint); }
+.qa-ficha .is-ok .num { color: var(--mint); }
+.qa-ficha .is-ok svg { width: 16px; height: 16px; flex: none; stroke-width: 2.4; }
+
+/* Abre e fecha com altura animada onde o navegador permite; o texto nunca fica transparente */
+@supports selector(::details-content) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .45s var(--ease), content-visibility .45s allow-discrete;
+  }
+  .faq details[open]::details-content { block-size: auto; }
+  .no-motion .faq details::details-content { transition: none; }
+}
+
+@media (min-width: 901px) and (min-height: 760px) {
+  .duvidas__aside { position: sticky; top: 132px; }
+}
+
+/* ---------- Receba o aviso ---------- */
+.aviso { padding: clamp(80px, 8.4vw, 124px) 0; }
+.aviso .rings i:nth-child(1) { width: 820px; height: 820px; right: -200px; top: -300px; bottom: auto; }
+.aviso .rings i:nth-child(2) { width: 1200px; height: 1200px; left: -700px; top: 180px; }
+
+.aviso__grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(40px, 5.6vw, 88px);
+  align-items: stretch;
+}
+
+/* A julIA por inteiro: a foto acompanha a altura da coluna ao lado */
+.aviso__photo {
+  position: relative; min-height: 420px;
+  border-radius: var(--r-app); overflow: hidden; background: var(--card);
+  box-shadow: 0 50px 90px -50px rgba(4, 16, 13, .9);
+}
+.aviso__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+
+.aviso__main { display: grid; align-content: start; }
+.aviso__title {
+  font-size: clamp(40px, 5.1vw, 74px);
+  line-height: .98; letter-spacing: -.042em;
+  max-width: 10.5em; text-wrap: balance;
+}
+.aviso .sub { max-width: 46ch; margin-top: clamp(18px, 1.8vw, 26px); font-size: clamp(17px, 1.3vw, 19px); color: var(--txt-2); text-wrap: pretty; }
+
+/* O formulário é um cartão do app */
+.signup { --err: #E8CFA6; display: grid; align-content: center; padding: clamp(22px, 2.6vw, 34px); }
+.aviso .signup { position: relative; z-index: 2; margin-top: clamp(28px, 3vw, 44px); box-shadow: 0 50px 90px -40px rgba(4, 16, 13, .85); }
+.signup__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px; }
+.signup__form > :not(.field) { grid-column: 1 / -1; }
+.field--wide { grid-column: 1 / -1; }
+.field { display: grid; gap: 7px; }
+.field label { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--txt); }
+.field .opt { font-weight: 400; color: var(--txt-2); }
+.field input {
+  width: 100%; height: 52px; padding: 0 16px;
+  border-radius: var(--r-sm);
+  background: var(--green); border: 1.5px solid rgba(127, 224, 186, .5);
+  color: var(--txt); font: inherit; font-size: 17px;
+  transition: border-color .2s, background-color .2s;
+}
+.field input:hover { border-color: var(--mint); }
+.field input:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-color: var(--mint); border-radius: var(--r-sm); }
+.field input[aria-invalid="true"] { border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err); }
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--txt); caret-color: var(--txt);
+  -webkit-box-shadow: inset 0 0 0 100px var(--green);
+  box-shadow: inset 0 0 0 100px var(--green);
+}
+
+.consent {
+  display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start;
+  min-height: 44px; padding: 2px 0;
+  font-size: 14px; line-height: 1.5; color: var(--txt-2); cursor: pointer;
+}
+.consent input {
+  -webkit-appearance: none; appearance: none;
+  display: grid; place-content: center;
+  width: 24px; height: 24px; margin: 0;
+  border-radius: 8px; background: var(--green); border: 1.5px solid rgba(127, 224, 186, .55);
+  cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.consent input::after {
+  content: ""; width: 12px; height: 7px;
+  border-left: 2.4px solid var(--ink); border-bottom: 2.4px solid var(--ink);
+  rotate: -45deg; translate: 0 -1.5px; scale: 0;
+  transition: scale .25s var(--ease-pop);
+}
+.consent input:hover { border-color: var(--mint); }
+.consent input:checked { background: var(--mint); border-color: var(--mint); }
+.consent input:checked::after { scale: 1; }
+.consent input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+
+.form__error {
+  padding: 12px 16px; border-radius: var(--r-sm);
+  background: rgba(235, 195, 220, .09); box-shadow: inset 3px 0 0 var(--err);
+  font-size: 15px; line-height: 1.5; color: var(--err);
+}
+
+.signup__ok { display: grid; justify-items: start; gap: 8px; padding: 8px 0; }
+.signup__ok:focus { outline: none; }
+.signup__ok img { width: 104px; height: 104px; margin-bottom: 14px; border-radius: 50%; background: var(--paper-2); object-fit: cover; }
+.signup__ok-title { font-size: clamp(28px, 2.6vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
+.signup__ok p:last-child { max-width: 34ch; color: var(--txt-2); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .duvidas__grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  .duvidas__title { max-width: 12em; }
+
+  .aviso__grid { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .aviso__main { display: contents; }
+  .aviso__title { order: 1; }
+  .aviso__photo { order: 2; min-height: 0; aspect-ratio: 16 / 10; margin-top: 32px; }
+  .aviso .sub { order: 3; margin-top: 28px; }
+  .aviso .signup { order: 4; margin-top: 28px; }
+}
+@media (max-width: 720px) {
+  .duvidas { padding: 64px 0; }
+  .duvidas__grid { row-gap: 36px; }
+  .duvidas__title { font-size: clamp(32px, 9vw, 38px); }
+  .ask { margin-top: 28px; padding: 40px 0 0 30px; }
+  .ask__avatar { width: 64px; height: 64px; }
+  .ask__bubble { padding: 34px 22px 22px; gap: 18px; }
+  .ask__bubble .btn { min-height: 48px; }
+  .faq summary { padding: 18px 0; gap: 20px; }
+  .faq__a { padding: 0 0 24px; font-size: 16px; }
+  /* Temas: uma linha só; se não couber, a linha rola de lado (nunca quebra em duas) */
+  .faq__tabs {
+    flex-wrap: nowrap; gap: 0 20px;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter);
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
+  }
+  .faq__tabs::-webkit-scrollbar { display: none; }
+  .faq__tabs [role="tab"] { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  .faq__tabs [role="tab"]::after { bottom: 0; }
+
+  .qa-ficha { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .qa-ficha__cover { display: none; }
+  .qa-gloss > div { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; }
+
+  .aviso { padding: 64px 0 72px; }
+  .aviso__title { font-size: clamp(36px, 10vw, 42px); letter-spacing: -.038em; }
+  /* a foto encurta: o formulário chega antes */
+  .aviso__photo { aspect-ratio: 16 / 11; margin-top: 24px; border-radius: var(--r-md); }
+  .aviso__photo img { object-position: 50% 10%; }
+  .aviso .sub { margin-top: 28px; } /* ≥ o deslocamento de entrada da foto (.reveal, 26 px) */
+  .aviso .signup { margin-top: 24px; padding: 20px; }
+  .signup__form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .consent { font-size: 14.5px; }
+}
+@media (max-width: 400px) {
+  .faq__tabs [role="tab"] { font-size: 16px; }
+  .faq__tabs { gap: 0 18px; }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .duvidas__aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: end; }
+  .ask { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content { transition: none; }
+}

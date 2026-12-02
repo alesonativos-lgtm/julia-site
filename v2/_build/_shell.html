@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR" data-draft>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>julIA, precatórios para a sua carteira</title>
+  <meta name="description" content="Com a julIA, você investe em uma parte de precatórios. Cada crédito chega com a análise jurídica, os documentos e os riscos explicados, e a decisão é sua.">
+  <meta name="theme-color" content="#0B231D">
+  <!-- Pré-lançamento: fora dos buscadores até as pendências serem resolvidas. Remover ao publicar de vez (e o X-Robots-Tag do vercel.json). -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="julIA, precatórios para a sua carteira">
+  <meta property="og:description" content="Com a julIA, você investe em uma parte de precatórios. Cada crédito chega com a análise jurídica, os documentos e os riscos explicados, e a decisão é sua.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/julia-avatar.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/hero-poster.webp" imagesrcset="assets/hero-poster-960.webp 960w, assets/hero-poster.webp 1920w, assets/hero-poster-2560.webp 2560w" imagesizes="100vw" media="not all and ((orientation: portrait) and (max-width: 900px))" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-poster-v.webp" imagesrcset="assets/hero-poster-v-540.webp 540w, assets/hero-poster-v.webp 1080w" imagesizes="100vw" media="(orientation: portrait) and (max-width: 900px)" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!--@styles-->
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ Header ============ -->
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="logo" href="#inicio" aria-label="julIA, página inicial">
+        <img src="assets/julia-logo.svg" alt="" width="80" height="34">
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#carteira">Por que diversificar</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#riscos">Riscos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#assessores">Para assessores</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="#aviso">Pré-cadastro</a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><span></span></button>
+    </div>
+    <div class="nav__mobile" id="menu-mobile" hidden>
+      <nav aria-label="Menu">
+        <a href="#carteira">Por que diversificar</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#riscos">Riscos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#assessores">Para assessores</a>
+      </nav>
+      <a class="btn btn--primary btn--block" href="#aviso">Pré-cadastro</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+<!--@hero-->
+<!--@carteira-->
+<!--@produto-->
+<!--@contrato-->
+<!--@riscos-->
+<!--@ativos-->
+<!--@fecho-->
+  </main>
+
+<!--@footer-->
+
+  <!-- ============ Barra do celular: o pré-cadastro ao alcance do polegar ============
+       Só no celular e só com JavaScript (base.js mostra depois da hero e esconde a partir do #aviso).
+       O botão do chat fica dentro da mesma faixa, à direita. -->
+  <div class="mbar" data-mbar>
+    <a class="btn btn--primary mbar__cta" href="#aviso">Pré-cadastro</a>
+  </div>
+
+  <!-- ============ Chat com a julIA ============ -->
+  <div class="chat" data-chat>
+    <button class="chat__fab" type="button" aria-label="Abrir conversa com a julIA" aria-expanded="false" aria-controls="chat-panel">
+      <img src="assets/julia-avatar.webp" alt="" width="52" height="52">
+      <span class="chat__fab-dot" aria-hidden="true"></span>
+    </button>
+    <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Conversa com a julIA" hidden>
+      <header class="chat__head">
+        <span class="chat__avatar"><img src="assets/julia-avatar.webp" alt="" width="44" height="44"><i aria-hidden="true"></i></span>
+        <div>
+          <p class="chat__name"><img src="assets/julia-logo.svg" alt="julIA" width="52" height="22"></p>
+          <p class="chat__sub">Sua assistente de investimentos em precatórios</p>
+        </div>
+        <button class="chat__close icon-btn" type="button" aria-label="Fechar conversa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <ol class="chat__list" aria-live="polite" aria-relevant="additions"></ol>
+      <div class="chat__chips"></div>
+      <form class="chat__form">
+        <label class="sr-only" for="chat-input">Sua pergunta para a julIA</label>
+        <input id="chat-input" type="text" placeholder="Sua pergunta para a julIA" autocomplete="off" enterkeyhint="send">
+        <button class="chat__send" type="submit" aria-label="Enviar pergunta"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="chat__disc">Respostas informativas, sem recomendação de investimento.</p>
+    </section>
+  </div>
+
+  <!--@scripts-->
+</body>
+</html>

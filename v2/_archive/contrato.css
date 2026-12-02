@@ -1,0 +1,132 @@
+/* ---------------------------------------------------------
+   6 · O que você contrata  (papel)
+   Texto em 7 colunas; a ficha é o cartão de oportunidade do app,
+   em 5 colunas, e avança --overhang sobre a seção verde seguinte.
+   --------------------------------------------------------- */
+.contrato, .analise { --overhang: 80px; }
+
+.contrato { z-index: 1; padding-bottom: 0; }
+.contrato__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+.contrato__text { grid-column: 1 / span 7; padding-bottom: clamp(96px, 10vw, 160px); }
+.contrato__head { margin-bottom: clamp(32px, 3.6vw, 52px); }
+.contrato__head h2 { max-width: 11ch; }
+
+.contrato__prose { display: grid; gap: 22px; max-width: 600px; }
+.contrato__prose p { font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+.contrato__prose .contrato__lead { font-size: clamp(21px, 1.85vw, 26px); line-height: 1.38; font-weight: 500; letter-spacing: -.012em; color: var(--ink); margin-bottom: 10px; text-wrap: pretty; }
+
+/* ----- Ficha de oportunidade: cartão do app ----- */
+.ficha { grid-column: 8 / span 5; align-self: end; margin-bottom: calc(var(--overhang) * -1); overflow: hidden; container-type: inline-size; }
+/* Sobre o papel o cartão do app seria #0B231D; aqui ele pousa também na seção verde, então usa o tom de cartão */
+.sec--paper .ficha { background: var(--card); border-color: var(--line); box-shadow: 0 50px 90px -46px rgba(7, 26, 21, .6); }
+
+.ficha__cover { position: relative; height: 180px; background: #A8D4B0; }
+.ficha__cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.ficha__cover .seal { position: absolute; top: 16px; right: 16px; }
+
+.ficha__body { padding: 28px 32px 34px; }
+.ficha h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--txt); margin-bottom: 20px; }
+
+.ficha__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.ficha__rows dt { font-size: 13px; line-height: 1.3; font-weight: 400; color: var(--txt-2); }
+.ficha__rows dd { font-size: 17px; line-height: 1.35; font-weight: 500; color: var(--txt); }
+.ficha__rows dd small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--txt-2); }
+
+/* Os quatro dados de identificação: painel interno 2 × 2, como o bloco de métricas do app */
+.ficha__cell { padding: 16px 18px 18px; background: var(--inner); }
+.ficha__cell dt { margin-bottom: 7px; }
+.ficha__cell:nth-child(1) { border-top-left-radius: var(--r-md); }
+.ficha__cell:nth-child(2) { border-top-right-radius: var(--r-md); }
+.ficha__cell:nth-child(3) { border-bottom-left-radius: var(--r-md); }
+.ficha__cell:nth-child(4) { border-bottom-right-radius: var(--r-md); }
+
+/* Análise jurídica: linha de status com o check menta */
+.ficha__status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 22px 0 4px; }
+.ficha__ok { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px 0 12px; border-radius: var(--r-pill); background: rgba(127, 224, 186, .12); color: var(--mint-2); white-space: nowrap; }
+.ficha__rows dd.ficha__ok { font-size: 16px; color: var(--mint-2); }
+.ficha__ok svg { width: 20px; height: 20px; flex: none; color: var(--mint); stroke-width: 2.6; }
+.ficha__ok .num { font-weight: 700; color: var(--mint); }
+
+.ficha__line { grid-column: 1 / -1; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.ficha__line dt { margin-bottom: 6px; }
+
+@container (max-width: 430px) {
+  /* cartão estreito: o selo desce para não cobrir o título do pôster */
+  .ficha__cover .seal { top: auto; bottom: 12px; right: 12px; }
+  .ficha__body { padding: 24px 22px 28px; }
+  .ficha__rows { grid-template-columns: minmax(0, 1fr); }
+  .ficha__cell:nth-child(1) { border-radius: var(--r-md) var(--r-md) 0 0; }
+  .ficha__cell:nth-child(2), .ficha__cell:nth-child(3) { border-radius: 0; }
+  .ficha__cell:nth-child(4) { border-radius: 0 0 var(--r-md) var(--r-md); }
+}
+
+/* ---------------------------------------------------------
+   7 · Análise jurídica  (verde) — o número é a imagem
+   --------------------------------------------------------- */
+.analise { padding-top: calc(var(--overhang) + clamp(72px, 8vw, 128px)); }
+
+.analise__head h2 { font-size: clamp(30px, 4.3vw, 62px); line-height: 1.04; max-width: 1120px; }
+.analise__head .soft { color: var(--txt-2); }
+
+/* 10/10 */
+.analise__score { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; margin-top: clamp(56px, 7vw, 104px); }
+.analise__num { grid-column: 1 / span 6; margin-left: -.012em; font-size: clamp(96px, 18vw, 260px); font-weight: 700; line-height: .8; letter-spacing: -.05em; color: var(--mint); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.analise__lead { grid-column: 7 / span 6; padding-bottom: .3em; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.35; font-weight: 400; letter-spacing: -.012em; color: var(--txt); max-width: 22ch; text-wrap: balance; }
+.analise__lead .num { font-weight: 600; }
+
+/* As 10 verificações: checklist tipográfico, 2 colunas × 5 linhas */
+.verif { margin-top: clamp(56px, 6.5vw, 96px); }
+.verif__title { font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: var(--txt-2); margin-bottom: 18px; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 32px; }
+.checks li { display: flex; align-items: center; gap: 18px; min-height: 72px; padding: 16px 0; border-top: 1px solid var(--line); font-size: clamp(19px, 1.75vw, 25px); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; color: var(--txt); }
+.checks li:nth-child(5n) { border-bottom: 1px solid var(--line); }
+.checks li span { transition: color .45s var(--ease); }
+.checks svg { width: 30px; height: 30px; flex: none; stroke-width: 2.6; }
+.checks__ghost { stroke: rgba(127, 224, 186, .2); }
+.checks__draw { stroke: var(--mint); stroke-dasharray: 1 1.5; stroke-dashoffset: 0; }
+
+/* Sequência: só existe quando o JavaScript arma a lista. Os rótulos ficam sempre visíveis. */
+.checks.is-armed .checks__draw { transition: stroke-dashoffset .5s var(--ease); }
+.checks.is-armed li:not(.is-ok) .checks__draw { stroke-dashoffset: 1.2; }
+.checks.is-armed li:not(.is-ok) span { color: var(--txt-2); }
+
+/* Fecho */
+.analise__close { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: end; margin-top: clamp(56px, 6.5vw, 96px); }
+.analise__rule { padding-left: 28px; border-left: 4px solid var(--mint); font-size: clamp(26px, 2.6vw, 36px); line-height: 1.16; font-weight: 400; letter-spacing: -.022em; color: var(--txt); }
+.analise__rule strong { display: block; font-weight: 600; }
+.analise__more { font-size: 18px; line-height: 1.5; }
+.analise__more .link { display: inline-block; padding: 10px 0; }
+
+@media print {
+  .checks.is-armed li .checks__draw { stroke-dashoffset: 0 !important; }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .contrato__grid { column-gap: 24px; }
+  .contrato__text { grid-column: 1 / span 6; }
+  .ficha { grid-column: 7 / span 6; }
+}
+@media (max-width: 900px) {
+  .contrato__grid { display: block; }
+  .contrato__text { padding-bottom: 56px; }
+  .contrato__head h2 { max-width: none; }
+  .ficha { max-width: 560px; margin-left: auto; }
+  .analise__score, .analise__close { display: block; }
+  .analise__lead { margin-top: 36px; padding-bottom: 0; max-width: 26ch; }
+  .analise__more { margin-top: 26px; }
+}
+@media (max-width: 720px) {
+  .contrato, .analise { --overhang: 56px; }
+  .contrato__text { padding-bottom: 44px; }
+  .ficha__cover { height: 150px; }
+  .analise__num { font-size: clamp(88px, 33vw, 150px); }
+  .analise__lead { margin-top: 28px; }
+  .checks { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .checks li { min-height: 60px; padding: 14px 0; gap: 14px; }
+  .checks li:nth-child(5n) { border-bottom: 0; }
+  .checks li:last-child { border-bottom: 1px solid var(--line); }
+  .checks svg { width: 26px; height: 26px; }
+  .analise__rule { padding-left: 20px; text-wrap: balance; }
+  .analise__rule strong { display: inline; }
+}

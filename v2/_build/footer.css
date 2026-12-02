@@ -1,0 +1,80 @@
+/* =========================================================
+   Rodapé — compacto: marca e navegação numa linha, o texto legal denso,
+   a identificação da empresa como última linha
+   ========================================================= */
+.footer {
+  background: var(--deep); color: var(--txt-2);
+  padding: clamp(44px, 4.4vw, 60px) 0 clamp(36px, 3.4vw, 44px);
+  font-size: 14px; line-height: 1.5;
+}
+.footer a { color: var(--txt); text-decoration: none; transition: color .2s; }
+.footer a:hover { color: var(--mint); }
+.footer__nav a:hover, .footer__links a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* Linha 1 · marca + navegação */
+.footer__top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px;
+  padding-bottom: 26px; border-bottom: 1px solid var(--line);
+}
+.footer__brand { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; }
+.footer__brand img { height: 32px; width: auto; }
+.footer__by { padding-left: 16px; border-left: 1px solid var(--line-2); font-size: 13.5px; font-weight: 500; line-height: 1.2; color: var(--txt-2); }
+.footer__brand:hover .footer__by { color: var(--txt); }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.2vw, 32px); }
+.footer__nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
+
+/* Linha 2 · texto legal (13 px, denso) + links de transparência e contato */
+.footer__mid {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px clamp(40px, 6vw, 96px);
+  align-items: start;
+  padding-top: 26px;
+}
+.footer__legal { max-width: 86ch; font-size: 12.5px; line-height: 1.62; color: var(--txt-2); text-wrap: pretty; }
+.footer__side { display: grid; justify-items: start; gap: 14px; }
+.footer__links { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 28px; }
+.footer__links a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; }
+
+.fx-toggle {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 0 16px 0 14px;
+  border-radius: var(--r-pill); background: transparent; border: 1px solid var(--line-2);
+  font-size: 13.5px; font-weight: 500; color: var(--txt);
+  transition: border-color .2s, background-color .2s;
+}
+.fx-toggle:hover { border-color: var(--mint); background: rgba(127, 224, 186, .08); }
+/* pausa ⇄ tocar, desenhado em CSS (o texto do botão é trocado pelo script) */
+.fx-toggle::before { content: ""; box-sizing: border-box; width: 9px; height: 11px; border: solid var(--mint); border-width: 0 2.5px; }
+.fx-toggle[aria-pressed="true"]::before { width: 0; height: 0; border-style: solid; border-width: 5.5px 0 5.5px 9px; border-color: transparent transparent transparent var(--mint); }
+
+/* Linha 3 · © e identificação da empresa */
+.footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px;
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+  font-size: 12.5px; line-height: 1.6; color: var(--txt-2);
+}
+.footer__bottom p:first-child { color: var(--txt); }
+/* a linha final nunca corre por baixo do botão flutuante do chat */
+@media (min-width: 721px) { .footer__bottom { padding-right: 96px; } }
+.footer__id .mono { font-size: 12px; color: var(--txt); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .footer__mid { grid-template-columns: minmax(0, 1fr); }
+  .footer__side { grid-auto-flow: column; justify-content: space-between; align-items: center; width: 100%; }
+}
+/* Telas de toque (tablet incluído): links do rodapé com 44 px de alvo */
+@media (pointer: coarse) {
+  .footer__links a { min-height: 44px; }
+}
+@media (max-width: 720px) {
+  /* espaço para o botão do chat não cobrir a última linha */
+  .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .footer__legal { font-size: 13px; line-height: 1.6; }
+  .footer__bottom { font-size: 13px; }
+  .footer__top { flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 18px; }
+  .footer__nav { gap: 0 20px; }
+  .footer__nav a { font-size: 15px; }
+  .footer__links { gap: 0 20px; }
+  .footer__links a { min-height: 44px; }
+  .footer__side { grid-auto-flow: row; justify-content: start; }
+  .footer__bottom { flex-direction: column; gap: 6px; }
+}

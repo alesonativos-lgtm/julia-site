@@ -1,0 +1,25 @@
+# Dependências e saídas de render do filme (pesadas; regeradas com o projeto video-hero)
+node_modules/
+video-hero/out/
+video-hero/.bin/
+video-hero/.chromium-path
+*.mov
+
+# Prints do app usados só como referência: contêm dados pessoais e de demonstração
+video-hero/public/prints/
+
+# Arquivos de trabalho do build da página
+v2/_build/shots/
+v2/_build/preview-*.html
+v2/_build/_shot-*.jpg
+v2/index.html
+v2/styles.css
+v2/script.js
+
+# Backups locais
+_backup*/
+
+# Vercel e sistema
+.vercel/
+.DS_Store
+Thumbs.db

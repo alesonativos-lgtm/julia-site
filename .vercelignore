@@ -1,0 +1,7 @@
+# Só o site estático vai para a Vercel: index.html, styles.css, script.js, vercel.json e assets/.
+/*
+!/index.html
+!/styles.css
+!/script.js
+!/vercel.json
+!/assets

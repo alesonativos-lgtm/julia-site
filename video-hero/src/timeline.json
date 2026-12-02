@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio": false,
+  "wipe": 0,
+  "disclaimer": "Simulação · valores ilustrativos",
+  "SCENES": [
+    {"id": "s1", "start": 0.0, "dur": 3.5},
+    {"id": "s2", "start": 3.5, "dur": 4.0},
+    {"id": "s3", "start": 7.5, "dur": 3.0},
+    {"id": "s4", "start": 10.5, "dur": 3.5, "tone": "light"},
+    {"id": "s5", "start": 14.0, "dur": 3.5},
+    {"id": "s6", "start": 17.5, "dur": 3.0},
+    {"id": "s7", "start": 20.5, "dur": 3.5},
+    {"id": "s8", "start": 24.0, "dur": 4.5},
+    {"id": "s9", "start": 28.5, "dur": 3.5}
+  ],
+  "CUES": []
+}

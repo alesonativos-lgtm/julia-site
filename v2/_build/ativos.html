@@ -1,0 +1,70 @@
+    <!-- ============ 9 · Ativos Precatórios + assessores ============ -->
+    <section class="sec sec--green ativos" id="ativos">
+
+      <figure class="ativos__photo">
+        <img src="assets/ativos-equipe-1600.webp" srcset="assets/ativos-equipe-900.webp 900w, assets/ativos-equipe-1600.webp 1600w, assets/ativos-equipe-2400.webp 2400w" sizes="100vw" alt="Equipe da julIA reunida na escadaria da sede, em Recife, ao fim da tarde" width="2400" height="1351" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="container">
+
+        <div class="ativos__intro">
+          <h2>Criada em <em>Recife</em>, onde precatório é o trabalho de todo dia.</h2>
+          <dl class="proof">
+            <div class="proof__item">
+              <dd class="proof__val"><span class="visually-hidden">mais de </span><span class="proof__plus" aria-hidden="true">+</span><span class="proof__num num" data-count="110">110</span></dd>
+              <dt class="proof__label">profissionais na equipe</dt>
+            </div>
+            <div class="proof__item">
+              <dd class="proof__val"><span class="visually-hidden">mais de </span><span class="proof__plus" aria-hidden="true">+</span><span class="proof__num num" data-count="2000">2.000</span></dd>
+              <dt class="proof__label">cessões realizadas</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="team">
+          <p class="team__kicker">Sócios fundadores</p>
+          <ul class="founders">
+            <li class="founder">
+              <figure class="founder__photo"><img src="assets/socio-ulysses-720.webp" srcset="assets/socio-ulysses-720.webp 720w, assets/socio-ulysses-1200.webp 1200w" sizes="(max-width: 720px) 80vw, (max-width: 1180px) 33vw, 420px" alt="Ulysses Verçosa, sócio fundador, de terno, no escritório" width="1200" height="900" loading="lazy" decoding="async"></figure>
+              <div class="founder__body"><p class="founder__name">Ulysses Verçosa</p><p class="founder__role">Sócio fundador</p></div>
+            </li>
+            <li class="founder">
+              <figure class="founder__photo"><img src="assets/socio-henrique-720.webp" srcset="assets/socio-henrique-720.webp 720w, assets/socio-henrique-1200.webp 1200w" sizes="(max-width: 720px) 80vw, (max-width: 1180px) 33vw, 420px" alt="Henrique Mesquita, sócio fundador, de blazer cinza, no escritório" width="1200" height="900" loading="lazy" decoding="async"></figure>
+              <div class="founder__body"><p class="founder__name">Henrique Mesquita</p><p class="founder__role">Sócio fundador</p></div>
+            </li>
+            <li class="founder">
+              <figure class="founder__photo"><img src="assets/socio-rafael-720.webp" srcset="assets/socio-rafael-720.webp 720w, assets/socio-rafael-1200.webp 1200w" sizes="(max-width: 720px) 80vw, (max-width: 1180px) 33vw, 420px" alt="Rafael Almeida, sócio fundador, de terno azul, no escritório" width="1200" height="900" loading="lazy" decoding="async"></figure>
+              <div class="founder__body"><p class="founder__name">Rafael Almeida</p><p class="founder__role">Sócio fundador</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="partners" id="assessores">
+          <span class="partners__glow" aria-hidden="true"><i></i></span>
+          <!-- Correção de cor só do neon azul do fundo: onde o azul passa do vermelho, o pixel vira verde da marca.
+               Pele, cabelo e cinza ficam como estão (B ≤ R → alfa 0). -->
+          <svg class="partners__fx" width="0" height="0" aria-hidden="true" focusable="false">
+            <filter id="partners-grade" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" type="matrix" result="blue" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 -.4 2.8 0 -.55"/>
+              <feColorMatrix in="SourceGraphic" type="matrix" result="green" values=".22 0 .12 0 0  0 .2 .78 0 0  0 .1 .5 0 0  0 0 0 1 0"/>
+              <feComposite in="green" in2="blue" operator="in" result="tint"/>
+              <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tint"/></feMerge>
+            </filter>
+          </svg>
+          <figure class="partners__photo">
+            <img src="assets/parceiros-700.webp" srcset="assets/parceiros-700.webp 700w, assets/parceiros-1200.webp 1200w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1023px) 40vw, 400px" alt="Integrante da equipe da julIA no escritório" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="partners__body">
+            <p class="partners__kicker">Para assessores e parceiros</p>
+            <p class="partners__text">Se você atende clientes que já investem, a equipe da julIA apresenta como funciona a cessão parcial, os documentos de cada crédito e os riscos envolvidos. Assim você conduz a conversa com o seu cliente com as informações completas.</p>
+            <!-- CONFIRMAR: e-mail da equipe de parceiros.
+                 Chave de publicação (sem JavaScript): com <html data-draft> aparece o link com o mailto provisório;
+                 sem data-draft ele some e fica o botão desativado, sem href. Ao receber o endereço, troque o href
+                 e apague a segunda linha. -->
+            <a class="btn btn--primary btn--lg partners__cta" href="mailto:[confirmar: e-mail da equipe de parceiros]" data-pending>Falar com a equipe de parceiros</a>
+            <a class="btn btn--primary btn--lg partners__cta partners__cta--off" role="link" aria-disabled="true">Falar com a equipe de parceiros</a>
+          </div>
+        </div>
+
+      </div>
+    </section>

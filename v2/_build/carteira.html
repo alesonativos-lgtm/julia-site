@@ -1,0 +1,135 @@
+    <!-- ============ 3 · Por que diversificar ============ -->
+    <section class="sec sec--paper" id="carteira">
+      <div class="container cart">
+        <header class="cart__head">
+          <h2>Um investimento que segue outra <em>lógica</em>.</h2>
+          <p class="cart__sub">O resultado vem do deságio: na cessão, você paga menos do que o valor a receber.</p>
+          <p class="cart__risk"><span>Esse investimento tem algum tipo de risco?</span> <a href="#riscos">Clique aqui pra descobrir.<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></p>
+        </header>
+
+        <figure class="rate" data-scene data-rate>
+          <div class="rate__top">
+            <p class="rate__title">Rentabilidade ao ano</p>
+            <span class="seal seal--paper">Exemplo ilustrativo</span>
+          </div>
+
+          <div class="rate__grid" aria-hidden="true">
+            <span class="rate__ax rate__ax--liq">Liquidez</span>
+            <span class="rate__ax rate__ax--prazo">Prazo</span>
+
+            <div class="rc" style="--c: 2; --v: 10.5; --i: 0">
+              <div class="rc__plot"><p class="rc__cap"><span class="rc__val"><b data-rate-n="10.5" data-rate-dec="1">10,5</b>%</span></p><i class="rc__bar"></i></div>
+              <p class="rc__name">Renda fixa</p>
+              <p class="rc__liq"><i class="meter"><i></i><i></i><i></i></i>Alta</p>
+              <p class="rc__prazo">Definido</p>
+            </div>
+
+            <div class="rc rc--fii" style="--c: 3; --v: 11; --i: 1">
+              <div class="rc__plot"><p class="rc__cap"><span class="rc__val"><b data-rate-n="11" data-rate-dec="1">11,0</b>%</span></p><i class="rc__bar"></i></div>
+              <p class="rc__name">Fundos imobi&shy;liários</p>
+              <p class="rc__liq"><i class="meter meter--2"><i></i><i></i><i></i></i>Média</p>
+              <p class="rc__prazo">Livre</p>
+            </div>
+
+            <div class="rc rc--acoes" style="--c: 4; --v: 12; --i: 2">
+              <div class="rc__plot"><p class="rc__cap"><span class="rc__val"><b data-rate-n="12" data-rate-dec="1">12,0</b>%</span><span class="rc__note">varia muito</span><span class="rc__swing"></span></p><i class="rc__bar"></i></div>
+              <p class="rc__name">Ações</p>
+              <p class="rc__liq"><i class="meter"><i></i><i></i><i></i></i>Alta</p>
+              <p class="rc__prazo">Livre</p>
+            </div>
+
+            <div class="rc rc--prec" style="--c: 5; --v: 22; --lo: 14; --i: 3">
+              <div class="rc__plot"><p class="rc__cap"><span class="rc__val"><small>até</small><b data-rate-n="22" data-rate-dec="0">22</b>%</span><span class="rc__note">retorno projetado</span></p><i class="rc__bar"></i><span class="rc__lo">14%</span></div>
+              <p class="rc__name">Precatórios</p>
+              <p class="rc__liq"><i class="meter meter--1"><i></i><i></i><i></i></i>Baixa</p>
+              <p class="rc__prazo">Sem data certa</p>
+            </div>
+          </div>
+
+          <div class="sr-only"><table>
+            <caption>Rentabilidade ao ano, liquidez e prazo. Exemplo ilustrativo com números fictícios.</caption>
+            <thead><tr><th scope="col">Investimento</th><th scope="col">Rentabilidade ao ano</th><th scope="col">Liquidez</th><th scope="col">Prazo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Renda fixa</th><td>10,5%</td><td>Alta</td><td>Definido</td></tr>
+              <tr><th scope="row">Fundos imobiliários</th><td>11,0%</td><td>Média</td><td>Livre</td></tr>
+              <tr><th scope="row">Ações</th><td>12,0%, varia muito</td><td>Alta</td><td>Livre</td></tr>
+              <tr><th scope="row">Precatórios</th><td>retorno projetado de 14% a até 22%</td><td>Baixa</td><td>Sem data certa</td></tr>
+            </tbody>
+          </table></div>
+
+          <figcaption class="rate__note">Exemplo ilustrativo com números fictícios. Rentabilidade passada ou projetada não é garantia de retorno futuro.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3b · Pré-cadastro (logo depois do comparativo) ============ -->
+    <section class="sec sec--deep cad" id="pre-cadastro" aria-labelledby="cad-title">
+      <div class="container cad__grid">
+        <div class="cad__head">
+          <img class="cad__avatar" src="assets/julia-avatar.webp" alt="" width="72" height="72" loading="lazy">
+          <h2 class="cad__title" id="cad-title">Invista em precatórios a partir de <span class="cad__num">R$ 1 mil</span>.</h2>
+          <p class="cad__sub">A jul<span class="ia">IA</span> está em pré-lançamento. Faça seu pré-cadastro e receba o aviso quando abrir.</p>
+        </div>
+
+        <div class="cad__box signup" data-signup-scope>
+          <!-- Somente front-end: conectar a um serviço de cadastro antes de publicar -->
+          <form class="signup__form cad__form" data-signup novalidate>
+            <div class="field">
+              <label for="c-nome">Nome</label>
+              <input id="c-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+            </div>
+            <div class="field">
+              <label for="c-email">E-mail</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="done" required>
+            </div>
+            <button class="btn btn--primary btn--lg cad__btn" type="submit">Fazer pré-cadastro</button>
+            <label class="consent">
+              <input type="checkbox" name="consentimento" required>
+              <span>Aceito receber comunicações da julIA, conforme a <a class="link" href="https://www.julia.com.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <p class="form__error" data-form-error role="alert" hidden></p>
+          </form>
+          <div class="signup__ok cad__ok" data-signup-ok hidden tabindex="-1">
+            <img src="assets/julia-positivo.webp" alt="" width="104" height="104" loading="lazy">
+            <div>
+              <p class="signup__ok-title">Pré-cadastro feito.</p>
+              <p>Você vai receber o aviso de abertura da julIA no e-mail informado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 · Para quem (comparação) ============ -->
+    <section class="sec sec--paper" id="para-quem">
+      <div class="container">
+        <h2 class="fit__title">Precatório faz sentido para a sua <em>carteira</em>?</h2>
+      </div>
+      <div class="fit">
+        <div class="fit__half fit__half--yes">
+          <div class="fit__in">
+            <h3>Pode fazer sentido se você</h3>
+            <ul class="fit__list">
+              <li>já tem uma reserva de emergência separada;</li>
+              <li>já investe em renda fixa e quer uma parte da carteira em algo com outra lógica;</li>
+              <li>pode deixar esse dinheiro aplicado por alguns anos, sem data certa para resgatar;</li>
+              <li>quer saber exatamente em qual crédito está investindo.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fit__half fit__half--wait">
+          <div class="fit__in">
+            <h3>Melhor esperar se você</h3>
+            <ul class="fit__list">
+              <li>ainda está montando a reserva de emergência;</li>
+              <li>pode precisar desse dinheiro nos próximos meses;</li>
+              <li>procura retorno garantido ou data certa de pagamento;</li>
+              <li>pensa em colocar a maior parte do patrimônio em um só tipo de investimento.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="fit__julia">
+          <img src="assets/julia-corpo.webp" alt="julIA, assistente virtual, de braços cruzados" width="540" height="1330" loading="lazy">
+        </figure>
+      </div>
+    </section>

@@ -1,0 +1,205 @@
+    <!-- ============ 10 · Aviso (pré-cadastro) ============ -->
+    <section class="sec sec--green aviso" id="aviso">
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <div class="container aviso__grid">
+        <figure class="aviso__photo reveal">
+          <img src="assets/julia-escritorio.webp" alt="julIA, assistente virtual, de braços cruzados em um escritório à noite" width="960" height="1200" loading="lazy">
+        </figure>
+
+        <div class="aviso__main">
+          <h2 class="aviso__title">Receba o aviso quando a jul<span class="ia">IA</span> <em>abrir</em>.</h2>
+          <p class="sub">Enquanto isso, siga <a class="link" href="https://instagram.com/julia.ativos" target="_blank" rel="noopener">@julia.ativos</a> no Instagram para entender cada etapa do investimento em precatórios.</p>
+
+          <div class="signup app-card">
+            <!-- Somente front-end: conectar a um serviço de cadastro antes de publicar -->
+            <form class="signup__form" data-signup novalidate>
+              <div class="field">
+                <label for="f-nome">Nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
+              </div>
+              <div class="field field--wide">
+                <label for="f-cel">Celular <span class="opt">(opcional)</span></label>
+                <input id="f-cel" name="celular" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="done">
+              </div>
+              <label class="consent">
+                <input type="checkbox" name="consentimento" required>
+                <span>Aceito receber comunicações da julIA, conforme a <a class="link" href="https://www.julia.com.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+              </label>
+              <p class="form__error" data-form-error role="alert" hidden></p>
+              <button class="btn btn--primary btn--lg btn--block" type="submit">Quero receber o aviso</button>
+            </form>
+            <div class="signup__ok" data-signup-ok hidden tabindex="-1">
+              <img src="assets/julia-positivo.webp" alt="" width="120" height="120" loading="lazy">
+              <p class="signup__ok-title">Contato registrado.</p>
+              <p>Você vai receber o aviso de abertura da julIA no e-mail informado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · Dúvidas ============ -->
+    <section class="sec sec--paper duvidas" id="duvidas">
+      <div class="container duvidas__grid">
+        <div class="duvidas__aside">
+          <h2 class="duvidas__title">Dúvidas de quem está <em>começando</em></h2>
+
+          <!-- A julIA fala: balão do app, com o avatar sobre o canto -->
+          <div class="ask" data-scene>
+            <img class="ask__avatar" src="assets/julia-avatar.webp" alt="" width="104" height="104" loading="lazy">
+            <div class="ask__bubble app-card say">
+              <p>Ficou alguma dúvida? Pergunte para mim, a assistente virtual da julIA.</p>
+              <button class="btn btn--primary btn--sm" type="button" data-chat-open>Conversar com a julIA</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Três temas. Sem JavaScript, os temas aparecem em sequência, cada um com o seu título.
+             Com JavaScript, os títulos viram abas (fecho.js) e os temas escondidos continuam
+             encontráveis pela busca do navegador (hidden="until-found"). -->
+        <div class="faq" data-faq>
+          <div class="faq__tabs" role="tablist" aria-label="Temas das dúvidas" data-faq-tabs hidden>
+            <button type="button" role="tab" id="faq-tab-1" aria-controls="faq-g1" aria-selected="true">Precatórios<span class="faq__n" aria-hidden="true">6</span></button>
+            <button type="button" role="tab" id="faq-tab-2" aria-controls="faq-g2" aria-selected="false" tabindex="-1">Como investir<span class="faq__n" aria-hidden="true">6</span></button>
+            <button type="button" role="tab" id="faq-tab-3" aria-controls="faq-g3" aria-selected="false" tabindex="-1">A julIA<span class="faq__n" aria-hidden="true">3</span></button>
+          </div>
+
+          <!-- Tema 1 · Precatórios -->
+          <div class="faq__group" id="faq-g1" data-faq-group>
+            <h3 class="faq__h">Precatórios</h3>
+            <details name="faq" id="precatorio" open>
+              <summary>O que é um precatório?</summary>
+              <div class="faq__a">
+                <p class="faq__def"><strong>É uma dívida do poder público que a Justiça já reconheceu.</strong></p>
+                <p>Quando um ente público perde um processo e não cabe mais recurso, o tribunal emite uma ordem de pagamento.</p>
+                <p>Quem tem esse valor para receber pode antecipá-lo, cedendo o direito com desconto. Quem recebe a cessão espera a fila e recebe o valor corrigido quando o ente público paga.</p>
+              </div>
+            </details>
+            <details name="faq" id="faq-etapas">
+              <summary>Quais são as etapas de um precatório?</summary>
+              <div class="faq__a">
+                <ol class="qa-steps">
+                  <li><span class="num">01</span><p><b>Processo encerrado</b> O ente público perde a ação e não cabe mais recurso.</p></li>
+                  <li><span class="num">02</span><p><b>Precatório expedido</b> O tribunal emite a ordem de pagamento.</p></li>
+                  <li><span class="num">03</span><p><b>Inscrito no orçamento</b> A dívida entra no orçamento do ente devedor (a LOA).</p></li>
+                  <li class="is-you"><span class="num">04</span><p><b>Na fila de pagamento</b> A ordem segue o art. 100 da Constituição. <strong>É aqui que você entra e acompanha.</strong></p></li>
+                  <li class="is-end"><span class="num">05</span><p><b>Pago</b> O valor proporcional à sua fração cai na sua conta julIA.</p></li>
+                </ol>
+                <p class="faq__note"><span class="seal seal--paper">Exemplo ilustrativo</span></p>
+              </div>
+            </details>
+            <details name="faq" id="faq-glossario">
+              <summary>O que significam deságio, LOA, SisPreq e cessão?</summary>
+              <div class="faq__a">
+                <dl class="qa-gloss">
+                  <div><dt>Deságio</dt><dd>O desconto sobre o valor a receber, negociado na cessão do crédito.</dd></div>
+                  <div><dt>LOA</dt><dd>A lei orçamentária anual, onde o ente público inclui os precatórios que vai pagar.</dd></div>
+                  <div><dt>SisPreq</dt><dd>O sistema que organiza a fila de precatórios e mostra a posição de cada um.</dd></div>
+                  <div><dt>Cessão</dt><dd>O contrato civil que transfere a você uma parte do direito de receber o precatório.</dd></div>
+                </dl>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Quando o precatório é pago?</summary>
+              <div class="faq__a"><p>Depende do orçamento do devedor e da posição na fila. A julIA trabalha com estimativas, nunca com datas garantidas, e atualiza a previsão no painel sempre que algo muda.</p></div>
+            </details>
+            <details name="faq">
+              <summary>O que acontece se o ente público atrasar?</summary>
+              <div class="faq__a">
+                <p>O prazo se alonga e o valor passa a ser corrigido pelo IPCA acrescido de juros de mora de <span class="num">2%</span> a.a.</p>
+                <p>A nossa equipe utiliza diversas tecnologias e cruzamento avançado de dados para determinar a previsão de pagamento correta. <a class="link" href="https://ativos.com.br/entenda-o-radar" target="_blank" rel="noopener">Saiba mais clicando aqui.</a></p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>O que mudou com a EC 136/2025?</summary>
+              <div class="faq__a">
+                <p>A emenda mudou o índice de correção dos precatórios. Antes, o valor era atualizado pela Selic. Agora, a correção passa a ser feita pelo IPCA, a inflação oficial, somado a juros definidos na própria emenda, e a Selic fica como teto. Na prática, o crédito acompanha a inflação, mas a correção nunca passa da Selic. A regra vale para precatórios federais, estaduais e municipais.</p>
+                <p>Para estados e municípios, a emenda também criou limites anuais de pagamento, ligados ao tamanho do orçamento de cada ente. Isso pode influenciar o ritmo da fila e a previsão de recebimento.</p>
+                <p>Na julIA, a previsão de pagamento de cada oportunidade já considera as regras em vigor. Se uma nova mudança afetar um crédito seu, você recebe um aviso na conta.</p>
+                <p><a class="link" href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc136.htm" target="_blank" rel="noopener">Leia o texto da EC 136/2025 no site do Planalto</a></p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Tema 2 · Como investir -->
+          <div class="faq__group" id="faq-g2" data-faq-group>
+            <h3 class="faq__h">Como investir</h3>
+            <details name="faq">
+              <summary>Quanto preciso para começar?</summary>
+              <div class="faq__a"><p>O aporte mínimo previsto é de <span class="num">R$ 1 mil</span>, aplicado em uma fração de um precatório específico.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Quanto da minha carteira devo colocar em precatórios?</summary>
+              <div class="faq__a"><p>Não existe uma proporção única. Depende do seu perfil, dos seus objetivos e de quanto tempo você pode deixar o dinheiro aplicado. O que você pode precisar no curto prazo fica fora. Se você tem assessor de investimentos, vale levar essa conversa para ele.</p></div>
+            </details>
+            <details name="faq" id="contrato">
+              <summary>O que eu contrato na julIA?</summary>
+              <div class="faq__a">
+                <p>Você passa a ser cessionário de uma parte de um precatório específico, por contrato civil de cessão de crédito. O contrato identifica o processo, o ente devedor e a fração que passa a ser sua.</p>
+                <p>Cada crédito chega com os documentos da análise jurídica. Você pode levar esses documentos ao seu advogado ou ao seu assessor antes de decidir.</p>
+                <!-- PENDENTE: os dois trechos abaixo só aparecem enquanto o <html> tem data-draft -->
+                <p data-pending>A julIA negocia os precatórios com capital próprio e é remunerada <mark class="confirmar">[confirmar: como a remuneração será explicada]</mark>.</p>
+                <p data-pending>O saldo da sua conta julIA fica em <mark class="confirmar">[confirmar: instituição e tipo de conta]</mark>.</p>
+              </div>
+            </details>
+            <details name="faq" id="faq-ficha">
+              <summary>O que aparece na ficha de cada oportunidade?</summary>
+              <div class="faq__a">
+                <!-- A ficha é o cartão de oportunidade do app -->
+                <div class="qa-ficha app-card">
+                  <img class="qa-ficha__cover" src="assets/posters/uniao-federal-330.webp" alt="" width="330" height="440" loading="lazy" decoding="async">
+                  <div class="qa-ficha__body">
+                    <div class="qa-ficha__head">
+                      <p class="qa-ficha__t">Ficha de oportunidade</p>
+                      <span class="seal">Exemplo ilustrativo</span>
+                    </div>
+                    <dl class="qa-ficha__rows">
+                      <div><dt>Ente devedor</dt><dd>União <small>Para estados e municípios, consulta de disponibilidade</small></dd></div>
+                      <div><dt>Natureza do crédito</dt><dd>Alimentar ou comum</dd></div>
+                      <div><dt>Ano previsto no orçamento</dt><dd>Informado em cada oportunidade</dd></div>
+                      <div><dt>Posição na fila</dt><dd>Conforme SisPreq/CNJ</dd></div>
+                      <div class="is-ok is-wide"><dt>Análise jurídica</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><span class="num">10</span> verificações concluídas</span></dd></div>
+                      <div class="is-wide"><dt>Documentos</dt><dd>Certidões, contrato de cessão parcial e comunicação ao tribunal</dd></div>
+                      <div class="is-wide"><dt>Riscos deste crédito</dt><dd>Prazo, liquidez, jurídico, regras, devedor e concentração</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Como funciona o contrato?</summary>
+              <div class="faq__a"><p>A julIA trabalha com cessão parcial de crédito, por contrato civil. Você passa a ter uma parte do direito de receber um precatório específico, identificado no contrato.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Como é a tributação do resultado?</summary>
+              <div class="faq__a">
+                <p>Incide Imposto de Renda sobre o ganho, ou seja, sobre a diferença entre o valor que você recebe quando o precatório é pago e o valor que pagou na cessão. A apuração segue as regras da Receita Federal para pessoa física.</p>
+                <p>No pagamento, o tribunal pode reter parte do imposto na fonte. Esse valor entra na sua declaração anual e é considerado no cálculo do que ainda for devido.</p>
+                <p>Na conta julIA, você encontra o extrato com a data e o valor da cessão e do recebimento, que são as informações de que o seu contador vai precisar. Converse com ele antes de investir para entender como o resultado entra no seu planejamento.</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Tema 3 · A julIA -->
+          <div class="faq__group" id="faq-g3" data-faq-group>
+            <h3 class="faq__h">A julIA</h3>
+            <details name="faq">
+              <summary>Quem é a julIA?</summary>
+              <div class="faq__a"><p>A julIA é a assistente virtual da sua conta de investimento em precatórios. As respostas dela são informativas e a decisão é sempre sua.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Preciso entender de direito para investir?</summary>
+              <div class="faq__a"><p>A análise jurídica é feita pela equipe da julIA antes de o crédito ser oferecido a você. Os documentos ficam disponíveis para você ou para o seu advogado.</p></div>
+            </details>
+            <details name="faq">
+              <summary>Quando a julIA abre?</summary>
+              <div class="faq__a"><p>A julIA está em pré-lançamento. <a class="link" href="#aviso">Deixe seu contato abaixo</a> para receber o aviso de abertura.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
